@@ -6,7 +6,7 @@ import {
     IoLogoWhatsapp,
 } from "react-icons/io5";
 import { RiLinkedinBoxLine } from "react-icons/ri";
-import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import { FaArrowUpRightFromSquare, FaXTwitter } from "react-icons/fa6";
 
 import Experience from "@/components/experience";
 import Project from "@/components/project";
@@ -21,26 +21,36 @@ const socialLinks = [
         label: "GitHub",
         href: "https://github.com/Bugstacker",
         icon: IoLogoGithub,
+        color: "text-[#f0f6fc]",
+        glow: "hover:drop-shadow-[0_0_8px_rgba(240,246,252,0.5)]",
     },
     {
         label: "LinkedIn",
         href: "https://www.linkedin.com/in/kenneth-matovu/",
         icon: RiLinkedinBoxLine,
+        color: "text-[#0A66C2]",
+        glow: "hover:drop-shadow-[0_0_8px_rgba(10,102,194,0.6)]",
     },
     {
         label: "Instagram",
         href: "https://www.instagram.com/emaky_sr",
         icon: IoLogoInstagram,
+        color: "text-[#E879A5]",
+        glow: "hover:drop-shadow-[0_0_8px_rgba(225,48,108,0.6)]",
     },
     {
         label: "WhatsApp",
         href: "https://wa.me/819018908433",
         icon: IoLogoWhatsapp,
+        color: "text-[#25D366]",
+        glow: "hover:drop-shadow-[0_0_8px_rgba(37,211,102,0.6)]",
     },
     {
         label: "X",
         href: "https://x.com/emkaysr",
-        icon: IoLogoTwitter,
+        icon: FaXTwitter,
+        color: "text-[#f0f6fc]",
+        glow: "hover:drop-shadow-[0_0_8px_rgba(240,246,252,0.5)]",
     },
 ];
 
@@ -51,23 +61,50 @@ export default function Home() {
             <div className="mx-auto grid min-h-screen max-w-360 grid-cols-1 gap-16 px-6 pb-12 sm:px-10 lg:grid-cols-[minmax(300px,0.85fr)_minmax(0,1.15fr)] lg:gap-20 lg:px-16 xl:px-24">
 
                 {/* LEFT SIDEBAR */}
-                <aside className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:py-24">
+                <aside className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between">
 
                     <header className="pt-12 lg:pt-0">
 
-                        <div className="mb-8 flex items-center gap-3">
+                        <div className="mb-8 lg:my-4 flex items-center gap-3">
                             <span className="h-px w-8 bg-emerald-400" />
                                 <PortfolioClock />
                         </div>
 
-                        <h1 className="max-w-xl font-(family-name:--font-geist-mono) text-4xl font-bold tracking-tight text-slate-100 sm:text-5xl xl:text-6xl">
-                            Kenneth
-                            <span className="block">Matovu.</span>
-                        </h1>
 
-                        <h2 className="mt-5 text-lg font-medium tracking-tight text-slate-200 sm:text-xl">
-                            Full-Stack Software Engineer
-                        </h2>
+                        <div className="relative w-fit">
+                            {/* Subtle ambient glow */}
+                            <div className="absolute -inset-x-8 top-1/3 -z-10 h-24 bg-emerald-400/10 blur-[60px]" />
+
+                            <h1 className="font-(family-name:--font-geist-mono) text-5xl font-bold leading-[1.08] tracking-[-0.075em] text-slate-100 sm:text-6xl xl:text-7xl">
+                                Kenneth
+                                <span className="relative mt-1 block w-fit bg-linear-to-r from-emerald-300 via-emerald-400 to-teal-200 bg-clip-text text-transparent">
+            Matovu.
+            <span className="absolute -bottom-2 left-1 h-0.75 w-1/3 rounded-full bg-linear-to-r from-emerald-400 to-transparent" />
+        </span>
+                            </h1>
+
+                            <p className="mt-6 font-(family-name:--font-geist-mono) text-[10px] uppercase tracking-[0.3em] text-slate-500">
+                                Engineering <span className="text-emerald-400">digital experiences</span>
+                            </p>
+                        </div>
+
+
+
+                        <div className="mt-6 flex flex-wrap items-center gap-3">
+    <span className="relative flex h-2 w-2">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+    </span>
+
+                            <h2 className="font-(family-name:--font-geist-mono) text-sm font-medium tracking-[0.06em] text-slate-200 sm:text-base">
+                                Full-Stack Software Engineer
+                            </h2>
+
+                            <span className="rounded border border-emerald-400/20 bg-emerald-400/5 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-emerald-400">
+        Available for opportunities
+    </span>
+                        </div>
+
 
                         <p className="mt-5 max-w-md text-sm leading-7 text-slate-400 sm:text-base">
                             I design and engineer digital products, combining
@@ -94,14 +131,14 @@ export default function Home() {
                     </header>
 
                     {/* SOCIAL LINKS */}
-                    <div className="mt-12 lg:mt-0">
+                    <div className="mt-12 lg:mb-6 lg:mt-0">
 
                         <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.25em] text-slate-500">
                             Find me elsewhere
                         </p>
 
                         <div className="flex items-center gap-5">
-                            {socialLinks.map(({ label, href, icon: Icon }) => (
+                            {socialLinks.map(({ label, href, icon: Icon, color, glow }) => (
                                 <a
                                     key={label}
                                     href={href}
@@ -109,9 +146,9 @@ export default function Home() {
                                     rel="noopener noreferrer"
                                     aria-label={label}
                                     title={label}
-                                    className="text-slate-500 transition-colors duration-200 hover:text-emerald-400"
+                                    className={`group inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/5 bg-white/2 transition-all duration-300 hover:-translate-y-1 hover:border-white/10 hover:bg-white/6 ${color} ${glow}`}
                                 >
-                                    <Icon className="h-5 w-5" />
+                                    <Icon className="h-5 w-5 transition-transform duration-300 hover:scale-110" />
                                 </a>
                             ))}
                         </div>
@@ -121,7 +158,7 @@ export default function Home() {
                 </aside>
 
                 {/* RIGHT CONTENT */}
-                <main className="min-w-0 space-y-28 pb-12 lg:py-24">
+                <main className="min-w-0 space-y-28 lg:pt-12">
 
                     {/* ABOUT */}
                     <section
@@ -345,7 +382,7 @@ export default function Home() {
                         <div className="max-w-xl space-y-4">
 
                             <h3 className="text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl">
-                                Have something in mind?
+                                Have something in mind ?
                             </h3>
 
                             <p className="text-sm leading-7 text-slate-400 sm:text-base">
@@ -407,7 +444,7 @@ function SectionHeading({
                 {number}
             </span>
 
-            <h2 className="font-[family-name:var(--font-geist-mono)] text-sm font-bold uppercase tracking-[0.2em] text-slate-100">
+            <h2 className="font-(family-name:--font-geist-mono) text-sm font-bold uppercase tracking-[0.2em] text-slate-100">
                 {title}
             </h2>
 

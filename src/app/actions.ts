@@ -338,7 +338,7 @@ export async function enquiry(prevState: unknown, formData: FormData) {
         from: process.env.EMAIL,
         to: process.env.TO_EMAIL,
         replyTo: email,
-        subject: 'New Portfolio Website Enquiry',
+        subject: 'An Enquiry From Your Portfolio Website',
         html: emailHtml
     }
     
