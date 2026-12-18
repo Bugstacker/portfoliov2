@@ -6,6 +6,8 @@ export async function enquiry(prevState: unknown, formData: FormData) {
     const name = formData.get('name') as string;
     const email = formData.get('email') as string;
     const message = formData.get('message') as string;
+
+    console.log(name, email, message)
     
     if(!name) return { success: false, message: 'Name is required' }
     if(!email) return { success: false, message: 'Email is required' }
@@ -156,7 +158,7 @@ export async function enquiry(prevState: unknown, formData: FormData) {
         from: process.env.EMAIL,
         to: process.env.TO_EMAIL,
         replyTo: email,
-        subject: 'New Porfolio Website Enquiry',
+        subject: 'New Portfolio Website Enquiry',
         html: emailHtml
     }
     

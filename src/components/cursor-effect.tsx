@@ -1,49 +1,109 @@
+
 "use client";
-import { useEffect, useState, ReactNode } from "react";
+
+import { useEffect, useRef, ReactNode } from "react";
 
 interface CursorEffectLayoutProps {
-  children: ReactNode;
+    children: ReactNode;
 }
 
-export default function CursorEffectLayout({ children }: CursorEffectLayoutProps) {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+export default function CursorEffectLayout({
+                                               children,
+                                           }: CursorEffectLayoutProps) {
+    const glowRef = useRef<HTMLDivElement>(null);
+    const dotRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
-      const { clientX, clientY } = event;
+    useEffect(() => {
+        const glow = glowRef.current;
+        const dot = dotRef.current;
 
-      // Update the position state with the mouse position
-      setPosition({ x: clientX, y: clientY });
-    };
+        if (!glow || !dot) return;
 
-    // Add the event listener
-    window.addEventListener("mousemove", handleMouseMove);
+        const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+        const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
 
-    return () => {
-      // Clean up the event listener
-      window.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, []);
+        if (isTouchDevice || prefersReducedMotion) return;
 
-  return (
-    <section className="relative">
-        {/* Dynamic background div */}
-        <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-            background: `radial-gradient(circle at ${position.x}px ${position.y}px, rgba(29, 78, 216, 0.2), transparent 40%)`,
-            zIndex: -1,
-            transition: "background 0.1s ease", // Smooth transitions
-            height: "100vh",
-            width: "100vw",
-            position: "fixed",
-            top: 0,
-            left: 0,
-        }}
-        ></div>
+        let frameId: number;
 
-        {/* Page content */}
-        {children}
-    </section>
-  );
+        const handlePointerMove = (event: PointerEvent) => {
+            cancelAnimationFrame(frameId);
+
+            frameId = requestAnimationFrame(() => {
+                const { clientX, clientY } = event;
+
+                glow.style.setProperty("--x", `${clientX}px`);
+                glow.style.setProperty("--y", `${clientY}px`);
+
+                dot.style.transform = `translate3d(${clientX - 3}px, ${
+                    clientY - 3
+                }px, 0)`;
+            });
+        };
+
+        window.addEventListener("pointermove", handlePointerMove);
+
+        return () => {
+            window.removeEventListener("pointermove", handlePointerMove);
+            cancelAnimationFrame(frameId);
+        };
+    }, []);
+
+    return (
+        <div className="relative isolate min-h-screen bg-[#0b0d0c]">
+
+            {/* TECHNICAL GRID */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none fixed inset-0 z-[1] opacity-[0.12]"
+                style={{
+                    backgroundImage: `
+                        linear-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(148, 163, 184, 0.12) 1px, transparent 1px)
+                    `,
+                    backgroundSize: "60px 60px",
+                    maskImage:
+                        "radial-gradient(ellipse at center, black 0%, transparent 85%)",
+                    WebkitMaskImage:
+                        "radial-gradient(ellipse at center, black 0%, transparent 85%)",
+                }}
+            />
+
+            {/* AMBIENT CURSOR SPOTLIGHT */}
+            <div
+                ref={glowRef}
+                aria-hidden="true"
+                className="pointer-events-none fixed inset-0 z-[40] opacity-100"
+                style={{
+                    background: `
+                        radial-gradient(
+                            550px circle at var(--x, -1000px) var(--y, -1000px),
+                            rgba(16, 185, 129, 0.12),
+                            rgba(16, 185, 129, 0.045) 35%,
+                            transparent 70%
+                        )
+                    `,
+                    mixBlendMode: "screen",
+                }}
+            />
+
+            {/* NEON CURSOR */}
+            <div
+                ref={dotRef}
+                aria-hidden="true"
+                className="pointer-events-none fixed left-0 top-0 z-[50] hidden h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_12px_4px_rgba(52,211,153,0.7)] md:block"
+                style={{
+                    willChange: "transform",
+                }}
+            />
+
+            {/* PAGE CONTENT */}
+            <div className="relative z-2">
+                {children}
+            </div>
+
+        </div>
+    );
 }

@@ -1,73 +1,185 @@
-'use client'
 
-import {ReactElement, useActionState} from 'react';
-import Form from "next/form";
-import { enquiry } from "@/app/actions";
-import {IoCheckmarkCircleOutline} from "react-icons/io5";
-import {RxCrossCircled} from "react-icons/rx";
+'use client';
+
+import { useActionState } from 'react';
+import { enquiry } from '@/app/actions';
+import {
+    IoCheckmarkCircleOutline,
+    IoAlertCircleOutline,
+} from 'react-icons/io5';
+import { RxArrowRight } from 'react-icons/rx';
 
 const ContactForm = () => {
     const [data, action, isPending] = useActionState(enquiry, null);
-    let feedback: ReactElement | null = null;
-    
-    if (data?.success) {
-        feedback = (
-            <p className="text-emerald-400 font-bold flex items-center justify-center gap-4 border border-emerald-600 py-2 bg-emerald-800/50 rounded">
-                <IoCheckmarkCircleOutline className="h-8 w-8" />
-                {data?.message}
-            </p>
-        );
-    } else {
-        feedback = (
-            <p className="text-rose-400 font-bold flex items-center justify-center gap-4 border border-rose-600 py-2 bg-rose-800/50 rounded">
-                <RxCrossCircled className="h-8 w-8" />
-                {data?.message}
-            </p>
-        );
-    }
 
-    
     return (
-        <section id='contact' className='transition-all ease-in grid gap-2'>
-            <h2 className='text-2xl uppercase my-10 font-bold font-[family-name:var(--font-geist-mono)] text-slate-100'>Contact Form</h2>
-            {!data?.success && <Form action={action} className='grid gap-4 w-full'>
-                <div className='grid gap-2'>
-                    <label htmlFor='name' className='font-bold'>Name:</label>
-                    <input
-                        type='text' name='name' required autoComplete='off'
-                        className='bg-transparent p-2 border font-semibold text-sm outline-none border-slate-500 rounded text-emerald-500 capitalize'
-                        autoCapitalize={'none'}
-                        placeholder='John Doe'
-                    />
+        <section
+            id="contact"
+            className="relative grid gap-8 py-8 sm:py-12"
+        >
+            {/* Section heading */}
+            <div className="grid gap-3">
+                <span className="text-emerald-500 text-xs font-semibold tracking-[0.25em] uppercase">
+                    Get in touch
+                </span>
+
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-100">
+                    Let's work <span className="text-emerald-500">together.</span>
+                </h2>
+
+                <p className="text-sm sm:text-base leading-relaxed text-slate-400 max-w-lg">
+                    Have a project in mind, an interesting opportunity,
+                    or simply want to connect? I'd love to hear from you.
+                </p>
+            </div>
+
+            {/* Success notification */}
+            {data?.success && (
+                <div
+                    role="status"
+                    aria-live="polite"
+                    className="flex items-start gap-4 border border-emerald-500/30 bg-emerald-500/[0.07] p-5 rounded-lg"
+                >
+                    <IoCheckmarkCircleOutline className="text-emerald-400 text-2xl shrink-0 mt-0.5" />
+
+                    <div className="grid gap-1">
+                        <h3 className="text-emerald-400 font-semibold">
+                            Message sent successfully!
+                        </h3>
+
+                        <p className="text-sm text-slate-400 leading-relaxed">
+                            {data.message}
+                        </p>
+                    </div>
                 </div>
-                
-                <div className='grid gap-2'>
-                    <label htmlFor='email' className='font-bold'>Email:</label>
-                    <input
-                        type='email'
-                        name='email'
-                        required autoComplete={'email'}
-                        className='bg-transparent p-2 border font-semibold text-sm outline-none border-slate-500 rounded text-emerald-500'
-                        placeholder='johndoe@example.com'
-                    />
-                </div>
-                
-                <div className='grid gap-2'>
-                    <label htmlFor='message' className='font-bold'>Message:</label>
-                    <textarea
-                        name='message'
-                        className='w-full p-2 font-semibold text-sm bg-transparent rounded border-slate-500 border text-emerald-500 resize-none outline-none'
-                        rows={6} required
-                        placeholder="I'm John Doe from the moon. I'd like to know more about your services or we work on something together."
-                    />
-                </div>
-                
-                <button type='submit'
-                        className='bg-emerald-800 flex items-center justify-center transition-colors ease-in sm:hover:bg-emerald-100 sm:hover:text-emerald-800 w-full sm:w-1/4 uppercase text-emerald-100 font-bold py-2 px-4 rounded text-center disabled:opacity-50'
-                        disabled={isPending}
-                >{isPending ? 'sending....' : 'Send'}</button>
-            </Form>}
-            { data && feedback }
+            )}
+
+            {/* Contact form */}
+            {!data?.success && (
+                <form action={action} className="grid gap-6">
+
+                    {/* Name and Email */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+                        <div className="grid gap-2">
+                            <label
+                                htmlFor="name"
+                                className="text-sm font-medium text-slate-300"
+                            >
+                                Your name
+                            </label>
+
+                            <input
+                                id="name"
+                                type="text"
+                                name="name"
+                                required
+                                autoComplete="name"
+                                placeholder="John Doe"
+                                className="w-full bg-slate-900/40 border border-slate-700/80 rounded-lg px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 outline-none transition-all duration-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 hover:border-slate-600"
+                            />
+                        </div>
+
+                        <div className="grid gap-2">
+                            <label
+                                htmlFor="email"
+                                className="text-sm font-medium text-slate-300"
+                            >
+                                Email address
+                            </label>
+
+                            <input
+                                id="email"
+                                type="email"
+                                name="email"
+                                required
+                                autoComplete="email"
+                                placeholder="john@example.com"
+                                className="w-full bg-slate-900/40 border border-slate-700/80 rounded-lg px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 outline-none transition-all duration-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 hover:border-slate-600"
+                            />
+                        </div>
+
+                    </div>
+
+                    {/* Message */}
+                    <div className="grid gap-2">
+                        <label
+                            htmlFor="message"
+                            className="text-sm font-medium text-slate-300"
+                        >
+                            Your message
+                        </label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            required
+                            rows={6}
+                            placeholder="Tell me a little about what you have in mind..."
+                            className="w-full bg-slate-900/40 border border-slate-700/80 rounded-lg px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 outline-none resize-none transition-all duration-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 hover:border-slate-600"
+                        />
+                    </div>
+
+                    {/* Error notification */}
+                    {data && !data.success && (
+                        <div
+                            role="alert"
+                            aria-live="assertive"
+                            className="flex items-start gap-3 border border-rose-500/30 bg-rose-500/[0.07] p-4 rounded-lg"
+                        >
+                            <IoAlertCircleOutline className="text-rose-400 text-xl shrink-0 mt-0.5" />
+
+                            <div className="grid gap-1">
+                                <span className="text-sm font-semibold text-rose-400">
+                                    Unable to send your message
+                                </span>
+
+                                <p className="text-sm text-slate-400 leading-relaxed">
+                                    {data.message}
+                                </p>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Submit button */}
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                        <button
+                            type="submit"
+                            disabled={isPending}
+                            className="group inline-flex items-center justify-center gap-3 w-full sm:w-fit min-w-[180px] px-6 py-3 rounded-lg bg-emerald-600 text-white text-sm font-semibold transition-all duration-200 hover:bg-emerald-500 hover:shadow-lg hover:shadow-emerald-500/10 disabled:opacity-60 disabled:cursor-not-allowed"
+                        >
+                            {isPending ? (
+                                <>
+                                    <span className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                                    Sending message...
+                                </>
+                            ) : (
+                                <>
+                                    Send message
+                                    <RxArrowRight className="text-lg transition-transform duration-200 group-hover:translate-x-1" />
+                                </>
+                            )}
+                        </button>
+
+                        <span className="text-xs text-slate-500">
+                            I'll get back to you as soon as I can.
+                        </span>
+                    </div>
+
+                </form>
+            )}
+
+            {/* Success follow-up */}
+            {data?.success && (
+                <button
+                    type="button"
+                    onClick={() => window.location.reload()}
+                    className="text-sm text-slate-400 hover:text-emerald-400 transition-colors w-fit"
+                >
+                    Send another message →
+                </button>
+            )}
+
         </section>
     );
 };
