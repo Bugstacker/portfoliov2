@@ -15,7 +15,7 @@ const ContactForm = () => {
     return (
         <section
             id="contact"
-            className="relative grid gap-8 py-8 sm:py-12"
+            className="relative grid gap-8 pt-8"
         >
             {/* Section heading */}
             <div className="grid gap-3">
