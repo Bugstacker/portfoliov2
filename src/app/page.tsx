@@ -61,7 +61,7 @@ export default function Home() {
             <div className="mx-auto grid min-h-screen max-w-360 grid-cols-1 gap-16 px-6 pb-12 sm:px-10 lg:grid-cols-[minmax(300px,0.85fr)_minmax(0,1.15fr)] lg:gap-20 lg:px-16 xl:px-24">
 
                 {/* LEFT SIDEBAR */}
-                <aside className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between">
+                <aside className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between relative isolate">
 
                     {/* Sidebar atmospheric accents */}
                     <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-140 overflow-hidden md:translate-x-12 lg:translate-x-0">
@@ -157,7 +157,7 @@ export default function Home() {
                         <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-[#0b0d0c]" />
                     </div>
 
-                    <header className="pt-12 lg:pt-0">
+                    <header className="pt-12 lg:pt-0 relative z-10">
 
                         <div className="mb-8 lg:my-4 flex items-center gap-3">
                             <span className="h-px w-8 bg-emerald-400" />
@@ -225,7 +225,7 @@ export default function Home() {
                     </header>
 
                     {/* SOCIAL LINKS */}
-                    <div className="mt-12 lg:mb-6 lg:mt-0">
+                    <div className="mt-12 lg:mb-6 lg:mt-0 relative z-10">
 
                         <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.25em] text-slate-500">
                             Find me elsewhere
