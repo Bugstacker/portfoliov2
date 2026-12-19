@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useActionState } from 'react';
@@ -146,7 +145,7 @@ const ContactForm = () => {
                         <button
                             type="submit"
                             disabled={isPending}
-                            className="group inline-flex items-center justify-center gap-3 w-full sm:w-fit min-w-[180px] px-6 py-3 rounded-lg bg-emerald-600 text-white text-sm font-semibold transition-all duration-200 hover:bg-emerald-500 hover:shadow-lg hover:shadow-emerald-500/10 disabled:opacity-60 disabled:cursor-not-allowed"
+                            className="group inline-flex items-center justify-center gap-3 w-full sm:w-fit min-w-45 px-6 py-3 rounded-lg bg-emerald-600 text-white text-sm font-semibold transition-all duration-200 hover:bg-emerald-500 hover:shadow-lg hover:shadow-emerald-500/10 disabled:opacity-60 disabled:cursor-not-allowed"
                         >
                             {isPending ? (
                                 <>
