@@ -67,7 +67,7 @@ export default function Home() {
                     <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-140 overflow-hidden md:translate-x-12 lg:translate-x-0">
 
                         {/* Emerald ambient glow */}
-                        <div className="absolute -right-16 top-20 h-72 w-72 rounded-full bg-emerald-400/[0.045] blur-[100px] md:-right-4 md:top-12" />
+                        <div className="absolute -right-16 top-20 h-72 w-72 rounded-full bg-emerald-400/4.5 blur-[100px] md:-right-4 md:top-12" />
 
                         {/* Fine technical grid */}
                         <div
@@ -83,7 +83,7 @@ export default function Home() {
 
                         {/* Orbital geometry */}
                         <svg
-                            className="absolute -right-16 top-10 h-80 w-80 text-emerald-400/[0.08] md:-right-4"
+                            className="absolute -right-16 top-10 h-80 w-80 text-emerald-400/8 md:-right-4"
                             viewBox="0 0 320 320"
                             fill="none"
                         >
@@ -154,7 +154,7 @@ export default function Home() {
                         </svg>
 
                         {/* Soft fade into page background */}
-                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0b0d0c]" />
+                        <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-[#0b0d0c]" />
                     </div>
 
                     <header className="pt-12 lg:pt-0">
@@ -172,9 +172,9 @@ export default function Home() {
                             <h1 className="font-(family-name:--font-geist-mono) text-5xl font-bold leading-[1.08] tracking-[-0.075em] text-slate-100 sm:text-6xl xl:text-7xl">
                                 Kenneth
                                 <span className="relative mt-1 block w-fit bg-linear-to-r from-emerald-300 via-emerald-400 to-teal-200 bg-clip-text text-transparent">
-            Matovu.
-            <span className="absolute -bottom-2 left-1 h-0.75 w-1/3 rounded-full bg-linear-to-r from-emerald-400 to-transparent" />
-        </span>
+                                    Matovu.
+                                    <span className="absolute -bottom-2 left-1 h-0.75 w-1/3 rounded-full bg-linear-to-r from-emerald-400 to-transparent" />
+                                </span>
                             </h1>
 
                             <p className="mt-6 font-(family-name:--font-geist-mono) text-[10px] uppercase tracking-[0.3em] text-slate-500">
@@ -185,18 +185,18 @@ export default function Home() {
 
 
                         <div className="mt-6 flex flex-wrap items-center gap-3">
-    <span className="relative flex h-2 w-2">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-    </span>
+                            <span className="relative flex h-2 w-2">
+                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                            </span>
 
                             <h2 className="font-(family-name:--font-geist-mono) text-sm font-medium tracking-[0.06em] text-slate-200 sm:text-base">
                                 Full-Stack Software Engineer
                             </h2>
 
                             <span className="rounded border border-emerald-400/20 bg-emerald-400/5 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-emerald-400">
-        Available for opportunities
-    </span>
+                                Available for opportunities
+                            </span>
                         </div>
 
 
