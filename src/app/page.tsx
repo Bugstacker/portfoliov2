@@ -63,6 +63,100 @@ export default function Home() {
                 {/* LEFT SIDEBAR */}
                 <aside className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between">
 
+                    {/* Sidebar atmospheric accents */}
+                    <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-140 overflow-hidden md:translate-x-12 lg:translate-x-0">
+
+                        {/* Emerald ambient glow */}
+                        <div className="absolute -right-16 top-20 h-72 w-72 rounded-full bg-emerald-400/[0.045] blur-[100px] md:-right-4 md:top-12" />
+
+                        {/* Fine technical grid */}
+                        <div
+                            className="absolute right-0 top-8 h-72 w-72 opacity-[0.035]"
+                            style={{
+                                backgroundImage:
+                                    "linear-gradient(rgba(52,211,153,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(52,211,153,0.6) 1px, transparent 1px)",
+                                backgroundSize: "32px 32px",
+                                maskImage: "radial-gradient(ellipse at center, black 10%, transparent 75%)",
+                                WebkitMaskImage: "radial-gradient(ellipse at center, black 10%, transparent 75%)",
+                            }}
+                        />
+
+                        {/* Orbital geometry */}
+                        <svg
+                            className="absolute -right-16 top-10 h-80 w-80 text-emerald-400/[0.08] md:-right-4"
+                            viewBox="0 0 320 320"
+                            fill="none"
+                        >
+                            <defs>
+                                <filter id="orbit-glow">
+                                    <feGaussianBlur stdDeviation="3" />
+                                </filter>
+                            </defs>
+
+                            {/* Static orbital geometry */}
+                            <circle cx="160" cy="160" r="120" stroke="currentColor" strokeWidth="0.7" />
+                            <circle cx="160" cy="160" r="90" stroke="currentColor" strokeWidth="0.7" strokeDasharray="3 8" />
+                            <circle cx="160" cy="160" r="55" stroke="currentColor" strokeWidth="0.7" />
+
+                            <path d="M40 160H280M160 40V280" stroke="currentColor" strokeWidth="0.7" />
+
+                            {/* First orbiting dot */}
+                            <g className="motion-reduce:hidden">
+                                <circle
+                                    r="6"
+                                    fill="#34d399"
+                                    opacity="0.15"
+                                    filter="url(#orbit-glow)"
+                                >
+                                    <animateMotion
+                                        dur="24s"
+                                        repeatCount="indefinite"
+                                        path="M160 40 A120 120 0 1 1 159.99 40"
+                                    />
+                                </circle>
+
+                                <circle r="2.5" fill="#34d399">
+                                    <animateMotion
+                                        dur="24s"
+                                        repeatCount="indefinite"
+                                        path="M160 40 A120 120 0 1 1 159.99 40"
+                                    />
+                                </circle>
+                            </g>
+
+                            {/* Second orbiting dot */}
+                            <g className="motion-reduce:hidden">
+                                <circle
+                                    r="5"
+                                    fill="#6ee7b7"
+                                    opacity="0.12"
+                                    filter="url(#orbit-glow)"
+                                >
+                                    <animateMotion
+                                        dur="32s"
+                                        repeatCount="indefinite"
+                                        path="M160 70 A90 90 0 1 0 159.99 70"
+                                    />
+                                </circle>
+
+                                <circle r="2" fill="#6ee7b7">
+                                    <animateMotion
+                                        dur="32s"
+                                        repeatCount="indefinite"
+                                        path="M160 70 A90 90 0 1 0 159.99 70"
+                                    />
+                                </circle>
+                            </g>
+
+                            {/* Static accent points */}
+                            <circle cx="280" cy="160" r="2" fill="#34d399" opacity="0.4" />
+                            <circle cx="160" cy="215" r="2" fill="#34d399" opacity="0.4" />
+                        </svg>
+
+                        {/* Soft fade into page background */}
+                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0b0d0c]" />
+                    </div>
+
                     <header className="pt-12 lg:pt-0">
 
                         <div className="mb-8 lg:my-4 flex items-center gap-3">
